@@ -1,0 +1,242 @@
+{% extends "base.html" %}
+{% block title %}{{ candidato.nome }}{% endblock %}
+{% block content %}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item">
+            <a href="{{ url_for('presidentes') if candidato.cargo_id == 1 else url_for('governadores') }}">
+                {{ candidato.cargo.nome }}s
+            </a>
+        </li>
+        {% if candidato.cargo_id == 2 %}
+        <li class="breadcrumb-item"><a href="{{ url_for('estado', sigla=candidato.estado) }}">{{ candidato.estado }}</a></li>
+        {% endif %}
+        <li class="breadcrumb-item active">{{ candidato.nome.split()[:2]|join(' ') }}</li>
+    </ol>
+</nav>
+
+<div class="row mb-4">
+    <div class="col-md-4 mb-3">
+        <div class="card text-center">
+            <div class="card-body">
+                {% if candidato.foto_url %}
+                <img src="{{ candidato.foto_url }}" alt="{{ candidato.nome }}" class="rounded-circle mb-3" width="120" height="120" onerror="this.style.display='none'">
+                {% endif %}
+                <h4>{{ candidato.nome }}</h4>
+                <p class="text-muted">
+                    <span class="badge bg-secondary">{{ candidato.partido.sigla }}</span>
+                    {% if candidato.eleito %}<span class="badge bg-success">Eleito</span>{% endif %}
+                    <span class="badge bg-info">{{ candidato.cargo.nome }}</span>
+                </p>
+                <hr>
+                <div class="row text-center">
+                    <div class="col-6">
+                        <small class="text-muted">Salário Bruto</small>
+                        <h5 class="text-success">R$ {{ "%.2f"|format(candidato.salario_bruto) }}</h5>
+                    </div>
+                    <div class="col-6">
+                        <small class="text-muted">Salário Líquido</small>
+                        <h5 class="text-info">R$ {{ "%.2f"|format(candidato.salario_liquido) }}</h5>
+                    </div>
+                </div>
+                {% if candidato.verba_utilizada > 0 %}
+                <hr>
+                <div class="row text-center">
+                    <div class="col-6">
+                        <small class="text-muted">Verba Utilizada</small>
+                        <h6 class="text-warning">R$ {{ "%.2f"|format(candidato.verba_utilizada) }}</h6>
+                    </div>
+                    <div class="col-6">
+                        <small class="text-muted">Presença</small>
+                        {% if candidato.dias_previstos > 0 %}
+                        <h6 class="{% if candidato.dias_trabalhados / candidato.dias_previstos > 0.8 %}text-success{% else %}text-danger{% endif %}">
+                            {{ candidato.dias_trabalhados }}/{{ candidato.dias_previstos }}
+                        </h6>
+                        {% else %}
+                        <h6 class="text-muted">-</h6>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endif %}
+                {% if candidato.estado %}
+                <hr>
+                <p><i class="bi bi-geo-alt"></i> {{ candidato.estado }}</p>
+                {% endif %}
+                {% if candidato.votos_recebidos and candidato.votos_recebidos > 0 %}
+                <hr>
+                <p><i class="bi bi-people"></i> Votos: <strong>{{ "%.0f"|format(candidato.votos_recebidos) }}</strong></p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-8">
+        <div class="card mb-3">
+            <div class="card-header"><i class="bi bi-person-vcard"></i> Biografia</div>
+            <div class="card-body">
+                <p>{{ candidato.biografia }}</p>
+                {% if candidato.data_nascimento %}
+                <small class="text-muted">Nascimento: {{ candidato.data_nascimento.strftime('%d/%m/%Y') }}</small>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <div class="card h-100">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <span><i class="bi bi-check2-circle text-success"></i> Promessas</span>
+                        <span class="badge bg-warning text-dark">{{ candidato.promessas|length }}</span>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="list-group list-group-flush">
+                            {% for p in promessas %}
+                            <div class="list-group-item bg-transparent">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div class="flex-grow-1">
+                                        <strong class="small">{{ p.titulo }}</strong>
+                                        <p class="small text-muted mb-1">{{ p.descricao[:100] }}{% if p.descricao|length > 100 %}...{% endif %}</p>
+                                        <span class="badge bg-secondary">{{ p.categoria }}</span>
+                                    </div>
+                                    <div class="text-end ms-2" style="min-width: 80px;">
+                                        {% if p.cumprida %}
+                                        <span class="badge bg-success"><i class="bi bi-check-circle"></i> Cumprida</span>
+                                        {% else %}
+                                        <span class="badge bg-danger"><i class="bi bi-x-circle"></i> Não cumprida</span>
+                                        {% endif %}
+                                        <br>
+                                        <small class="text-muted">{{ p.grau_cumprimento }}%</small>
+                                    </div>
+                                </div>
+                            </div>
+                            {% else %}
+                            <div class="list-group-item bg-transparent text-muted">Nenhuma promessa registrada.</div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 mb-3">
+                <div class="card h-100">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <span><i class="bi bi-file-text text-primary"></i> Projetos</span>
+                        <span class="badge bg-info">{{ projetos|length }}</span>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="list-group list-group-flush">
+                            {% for p in projetos %}
+                            <div class="list-group-item bg-transparent">
+                                <div class="d-flex justify-content-between align-items-start">
+                                    <div>
+                                        <strong class="small">{{ p.titulo }}</strong>
+                                        <p class="small text-muted mb-1">{{ p.descricao[:120] if p.descricao else '' }}{% if p.descricao and p.descricao|length > 120 %}...{% endif %}</p>
+                                        <span class="badge bg-secondary">{{ p.categoria }}</span>
+                                    </div>
+                                    <span class="badge {% if p.status == 'concluido' %}bg-success{% elif p.status == 'em_andamento' %}bg-warning text-dark{% else %}bg-secondary{% endif %}">
+                                        {{ p.status|replace('_', ' ')|title }}
+                                    </span>
+                                </div>
+                            </div>
+                            {% else %}
+                            <div class="list-group-item bg-transparent text-muted">Nenhum projeto registrado.</div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mb-3">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-x-circle text-danger"></i> Faltas</span>
+                <span class="badge bg-danger">{{ faltas|length }}</span>
+            </div>
+            <div class="card-body p-0">
+                <div class="list-group list-group-flush">
+                    {% for f in faltas %}
+                    <div class="list-group-item bg-transparent">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <strong class="small">{{ f.data.strftime('%d/%m/%Y') }}</strong>
+                                <p class="small text-muted mb-1">{{ f.sessao_tema }}</p>
+                                <small class="text-muted">{{ f.justificativa }}</small>
+                            </div>
+                            <span class="badge {% if f.tipo == 'justificada' %}bg-warning text-dark{% else %}bg-danger{% endif %}">
+                                {{ f.tipo }}
+                            </span>
+                        </div>
+                    </div>
+                    {% else %}
+                    <div class="list-group-item bg-transparent text-muted">Nenhuma falta registrada.</div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        {% if ferias %}
+        <div class="card mb-3">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <span><i class="bi bi-calendar-check text-info"></i> Férias e Recessos</span>
+                <span class="badge bg-info">{{ ferias|sum(attribute='dias') }} dias</span>
+            </div>
+            <div class="card-body p-0">
+                <div class="list-group list-group-flush">
+                    {% for f in ferias %}
+                    <div class="list-group-item bg-transparent">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <strong class="small">{{ f.observacao }}</strong>
+                                <p class="small text-muted mb-0">{{ f.data_inicio.strftime('%d/%m/%Y') }} a {{ f.data_fim.strftime('%d/%m/%Y') }}</p>
+                            </div>
+                            <span class="badge bg-info">{{ f.dias }} dias</span>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="card">
+            <div class="card-header">
+                <i class="bi bi-bar-chart text-primary"></i> Gráfico de Cumprimento de Promessas
+            </div>
+            <div class="card-body">
+                <canvas id="promessasChart" height="200"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const promessasData = {
+    cumpridas: {{ promessas|selectattr('cumprida', 'equalto', true)|list|length }},
+    naoCumpridas: {{ promessas|selectattr('cumprida', 'equalto', false)|list|length }}
+};
+document.addEventListener('DOMContentLoaded', function() {
+    const ctx = document.getElementById('promessasChart');
+    if (ctx) {
+        new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Cumpridas', 'Não Cumpridas'],
+                datasets: [{
+                    data: [promessasData.cumpridas, promessasData.naoCumpridas],
+                    backgroundColor: ['#198754', '#dc3545'],
+                    borderColor: ['#157347', '#b02a37'],
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { position: 'bottom' }
+                }
+            }
+        });
+    }
+});
+</script>
+{% endblock %}

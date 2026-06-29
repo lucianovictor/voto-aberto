@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% block title %}Início - Transparência Política{% endblock %}
+{% block content %}
+<div class="hero-section text-center py-5 mb-5">
+    <h1 class="display-4 fw-bold"><i class="bi bi-check2-circle text-primary"></i> Voto Aberto</h1>
+    <p class="lead text-muted">Transparência política: acompanhe o que seus representantes fizeram e deixaram de fazer</p>
+    <div class="d-flex justify-content-center gap-3 mt-4">
+        <a href="{{ url_for('presidentes') }}" class="btn btn-primary btn-lg">
+            <i class="bi bi-building"></i> Presidentes
+        </a>
+        <a href="{{ url_for('governadores') }}" class="btn btn-outline-primary btn-lg">
+            <i class="bi bi-geo-alt"></i> Governadores
+        </a>
+        <a href="{{ url_for('deputados') }}" class="btn btn-outline-success btn-lg">
+            <i class="bi bi-people"></i> Deputados
+        </a>
+        <a href="{{ url_for('comparacao') }}" class="btn btn-outline-info btn-lg">
+            <i class="bi bi-bar-chart"></i> Comparar
+        </a>
+    </div>
+</div>
+
+<div class="row mb-5">
+    <div class="col-md-4 mb-3">
+        <div class="card border-primary h-100">
+            <div class="card-body text-center">
+                <i class="bi bi-file-text" style="font-size: 2.5rem; color: var(--bs-primary);"></i>
+                <h5 class="card-title mt-2">Projetos</h5>
+                <p class="card-text text-muted">Veja quais projetos foram propostos, realizados ou ignorados por cada candidato.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card border-success h-100">
+            <div class="card-body text-center">
+                <i class="bi bi-cash" style="font-size: 2.5rem; color: var(--bs-success);"></i>
+                <h5 class="card-title mt-2">Salários</h5>
+                <p class="card-text text-muted">Salários brutos e líquidos baseados no banco de dados públicos do governo.</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-3">
+        <div class="card border-warning h-100">
+            <div class="card-body text-center">
+                <i class="bi bi-x-circle" style="font-size: 2.5rem; color: var(--bs-warning);"></i>
+                <h5 class="card-title mt-2">Faltas</h5>
+                <p class="card-text text-muted">Registro de faltas em sessões, com justificativas e tipos.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if num_deputados > 0 %}
+<div class="row mb-5">
+    <div class="col-12">
+        <div class="alert alert-info d-flex justify-content-between align-items-center">
+            <span><i class="bi bi-people"></i> <strong>{{ num_deputados }}</strong> deputados federais importados da Câmara dos Deputados</span>
+            <a href="{{ url_for('deputados') }}" class="btn btn-outline-primary btn-sm">Ver todos</a>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<div class="row mb-5">
+    <div class="col-12">
+        <h2 class="mb-4"><i class="bi bi-building text-primary"></i> Candidatos à Presidência</h2>
+        <div class="row">
+            {% for p in presidentes %}
+            <div class="col-md-3 col-sm-6 mb-3">
+                <div class="card candidato-card h-100 {% if p.eleito %}border-success eleito{% endif %}">
+                    <div class="card-body text-center">
+                        <div class="candidato-avatar mb-2">
+                            {% if p.foto_url %}
+                            <img src="{{ p.foto_url }}" alt="{{ p.nome }}" class="rounded-circle" width="80" height="80" onerror="this.style.display='none'">
+                            {% endif %}
+                            <div class="partido-badge">{{ p.partido.sigla }}</div>
+                        </div>
+                        <h6 class="card-title">{{ p.nome.split()[:2]|join(' ') }}</h6>
+                        <p class="small text-muted mb-1">{{ p.partido.nome }}</p>
+                        {% if p.eleito %}
+                        <span class="badge bg-success mb-2"><i class="bi bi-check-circle"></i> Eleito</span>
+                        {% endif %}
+                        <div class="mt-2">
+                            <a href="{{ url_for('candidato', id=p.id) }}" class="btn btn-sm btn-outline-primary">
+                                <i class="bi bi-eye"></i> Perfil
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <h2 class="mb-4"><i class="bi bi-geo-alt text-primary"></i> Governadores por Estado</h2>
+        <div class="row">
+            {% for g in governadores %}
+            <div class="col-md-2 col-sm-4 col-6 mb-3">
+                <div class="card candidato-card h-100 {% if g.eleito %}border-success eleito{% endif %}">
+                    <div class="card-body text-center p-2">
+                        <div class="partido-badge mb-1">{{ g.partido.sigla }}</div>
+                        <h6 class="card-title small mb-1">{{ g.nome.split()[:2]|join(' ') }}</h6>
+                        <span class="badge bg-secondary mb-1">{{ g.estado }}</span>
+                        <div>
+                            <a href="{{ url_for('candidato', id=g.id) }}" class="btn btn-sm btn-outline-primary mt-1">
+                                <i class="bi bi-eye"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

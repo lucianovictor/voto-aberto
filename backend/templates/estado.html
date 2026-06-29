@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}{{ estado_nome }}{% endblock %}
+{% block content %}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{{ url_for('governadores') }}">Governadores</a></li>
+        <li class="breadcrumb-item active">{{ estado_nome }}</li>
+    </ol>
+</nav>
+
+<h2 class="mb-4"><i class="bi bi-geo-alt text-primary"></i> {{ estado_nome }} ({{ estado_sigla }})</h2>
+
+<div class="row">
+    {% for c in candidatos %}
+    <div class="col-md-6 mb-4">
+        <div class="card h-100 {% if c.eleito %}border-success{% endif %}">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                        <h4 class="card-title">{{ c.nome }}</h4>
+                        <p class="mb-1">
+                            <span class="badge bg-secondary">{{ c.partido.sigla }}</span>
+                            {% if c.eleito %}<span class="badge bg-success">Eleito</span>{% endif %}
+                        </p>
+                    </div>
+                    <span class="partido-badge">{{ c.partido.sigla }}</span>
+                </div>
+                <hr>
+                <div class="row text-center">
+                    <div class="col-4">
+                        <small class="text-muted d-block">Salário Bruto</small>
+                        <strong>R$ {{ "%.2f"|format(c.salario_bruto) }}</strong>
+                    </div>
+                    <div class="col-4">
+                        <small class="text-muted d-block">Projetos</small>
+                        <strong>{{ c.projetos|length }}</strong>
+                    </div>
+                    <div class="col-4">
+                        <small class="text-muted d-block">Faltas</small>
+                        <strong>{{ c.faltas|length }}</strong>
+                    </div>
+                </div>
+                <hr>
+                <p class="card-text small text-muted">{{ c.biografia[:200] ~ '...' if c.biografia and c.biografia|length > 200 else c.biografia }}</p>
+                <a href="{{ url_for('candidato', id=c.id) }}" class="btn btn-primary">
+                    <i class="bi bi-eye"></i> Ver perfil completo
+                </a>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="col-12">
+        <div class="alert alert-info">
+            Nenhum candidato a governador encontrado para {{ estado_nome }}.
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

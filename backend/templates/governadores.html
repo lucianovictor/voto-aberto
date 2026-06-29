@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Governadores{% endblock %}
+{% block content %}
+<h2 class="mb-4"><i class="bi bi-geo-alt text-primary"></i> Governadores por Estado</h2>
+
+<div class="row">
+    {% for sigla, ufs in [
+        ('NORTE', ['AC','AP','AM','PA','RO','RR','TO']),
+        ('NORDESTE', ['AL','BA','CE','MA','PB','PE','PI','RN','SE']),
+        ('CENTRO-OESTE', ['DF','GO','MT','MS']),
+        ('SUDESTE', ['ES','MG','RJ','SP']),
+        ('SUL', ['PR','RS','SC']),
+    ] %}
+    <div class="col-12 mb-4">
+        <h5 class="text-primary mb-3">{{ ufs[0] }} <i class="bi bi-arrow-right"></i> Região {{ sigla }}</h5>
+        <div class="row">
+            {% for sigla_uf in ufs %}
+            {% set estado_nome = estados.get(sigla_uf, sigla_uf) %}
+            {% set candidatos_uf = por_estado.get(sigla_uf, []) %}
+            <div class="col-md-4 col-lg-3 mb-3">
+                <div class="card h-100">
+                    <div class="card-header bg-dark d-flex justify-content-between align-items-center">
+                        <strong>{{ sigla_uf }}</strong>
+                        <span class="badge bg-primary">{{ estado_nome }}</span>
+                    </div>
+                    <div class="card-body p-2">
+                        {% for c in candidatos_uf %}
+                        <div class="d-flex justify-content-between align-items-center mb-2 p-2 rounded {% if c.eleito %}bg-success bg-opacity-25{% endif %}">
+                            <div>
+                                <strong class="small">{{ c.nome.split()[:2]|join(' ') }}</strong>
+                                <span class="badge bg-secondary">{{ c.partido.sigla }}</span>
+                                {% if c.eleito %}<i class="bi bi-check-circle-fill text-success small"></i>{% endif %}
+                            </div>
+                            <a href="{{ url_for('candidato', id=c.id) }}" class="btn btn-sm btn-outline-primary">
+                                <i class="bi bi-eye"></i>
+                            </a>
+                        </div>
+                        {% else %}
+                        <p class="text-muted small mb-0">Sem dados</p>
+                        {% endfor %}
+                    </div>
+                    <div class="card-footer p-1 text-center">
+                        <a href="{{ url_for('estado', sigla=sigla_uf) }}" class="btn btn-sm btn-outline-info w-100">
+                            <i class="bi bi-eye"></i> Ver estado
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

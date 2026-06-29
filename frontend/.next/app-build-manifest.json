@@ -1,0 +1,101 @@
+{
+  "pages": {
+    "/_not-found/page": [
+      "static/chunks/webpack-2eb758dea75faf50.js",
+      "static/chunks/4bd1b696-c023c6e3521b1417.js",
+      "static/chunks/255-98a0bdaa30757bda.js",
+      "static/chunks/main-app-35d1ff47e13f9ce4.js",
+      "static/chunks/app/_not-found/page-b89425ba704ea56f.js"
+    ],
+    "/layout": [
+      "static/chunks/webpack-2eb758dea75faf50.js",
+      "static/chunks/4bd1b696-c023c6e3521b1417.js",
+      "static/chunks/255-98a0bdaa30757bda.js",
+      "static/chunks/main-app-35d1ff47e13f9ce4.js",
+      "static/css/ef45504505e640f5.css",
+      "static/chunks/619-ba102abea3e3d0e4.js",
+      "static/chunks/app/layout-7d4e9f20a6d9b935.js"
+    ],
+    "/error": [
+      "static/chunks/webpack-2eb758dea75faf50.js",
+      "static/chunks/4bd1b696-c023c6e3521b1417.js",
+      "static/chunks/255-98a0bdaa30757bda.js",
+      "static/chunks/main-app-35d1ff47e13f9ce4.js",
+      "static/chunks/app/error-fbca60416594b40a.js"
+    ],
+    "/loading": [
+      "static/chunks/webpack-2eb758dea75faf50.js",
+      "static/chunks/4bd1b696-c023c6e3521b1417.js",
+      "static/chunks/255-98a0bdaa30757bda.js",
+      "static/chunks/main-app-35d1ff47e13f9ce4.js",
+      "static/chunks/app/loading-d9c162cd36d3d08a.js"
+    ],
+    "/candidato/[id]/page": [
+      "static/chunks/webpack-2eb758dea75faf50.js",
+      "static/chunks/4bd1b696-c023c6e3521b1417.js",
+      "static/chunks/255-98a0bdaa30757bda.js",
+      "static/chunks/main-app-35d1ff47e13f9ce4.js",
+      "static/chunks/ca377847-a4975454b337a9b1.js",
+      "static/chunks/619-ba102abea3e3d0e4.js",
+      "static/chunks/603-b98f0645d0caf569.js",
+      "static/chunks/app/candidato/[id]/page-335bba2e5f56f455.js"
+    ],
+    "/deputado/[id]/page": [
+      "static/chunks/webpack-2eb758dea75faf50.js",
+      "static/chunks/4bd1b696-c023c6e3521b1417.js",
+      "static/chunks/255-98a0bdaa30757bda.js",
+      "static/chunks/main-app-35d1ff47e13f9ce4.js",
+      "static/chunks/619-ba102abea3e3d0e4.js",
+      "static/chunks/app/deputado/[id]/page-dd0226be82fea936.js"
+    ],
+    "/deputados/page": [
+      "static/chunks/webpack-2eb758dea75faf50.js",
+      "static/chunks/4bd1b696-c023c6e3521b1417.js",
+      "static/chunks/255-98a0bdaa30757bda.js",
+      "static/chunks/main-app-35d1ff47e13f9ce4.js",
+      "static/chunks/619-ba102abea3e3d0e4.js",
+      "static/chunks/app/deputados/page-dd0226be82fea936.js"
+    ],
+    "/estado/[sigla]/page": [
+      "static/chunks/webpack-2eb758dea75faf50.js",
+      "static/chunks/4bd1b696-c023c6e3521b1417.js",
+      "static/chunks/255-98a0bdaa30757bda.js",
+      "static/chunks/main-app-35d1ff47e13f9ce4.js",
+      "static/chunks/619-ba102abea3e3d0e4.js",
+      "static/chunks/app/estado/[sigla]/page-fa74423da07ee48d.js"
+    ],
+    "/comparacao/page": [
+      "static/chunks/webpack-2eb758dea75faf50.js",
+      "static/chunks/4bd1b696-c023c6e3521b1417.js",
+      "static/chunks/255-98a0bdaa30757bda.js",
+      "static/chunks/main-app-35d1ff47e13f9ce4.js",
+      "static/chunks/ca377847-a4975454b337a9b1.js",
+      "static/chunks/603-b98f0645d0caf569.js",
+      "static/chunks/app/comparacao/page-03f2f6ca0da6180b.js"
+    ],
+    "/governadores/page": [
+      "static/chunks/webpack-2eb758dea75faf50.js",
+      "static/chunks/4bd1b696-c023c6e3521b1417.js",
+      "static/chunks/255-98a0bdaa30757bda.js",
+      "static/chunks/main-app-35d1ff47e13f9ce4.js",
+      "static/chunks/619-ba102abea3e3d0e4.js",
+      "static/chunks/app/governadores/page-fa74423da07ee48d.js"
+    ],
+    "/page": [
+      "static/chunks/webpack-2eb758dea75faf50.js",
+      "static/chunks/4bd1b696-c023c6e3521b1417.js",
+      "static/chunks/255-98a0bdaa30757bda.js",
+      "static/chunks/main-app-35d1ff47e13f9ce4.js",
+      "static/chunks/619-ba102abea3e3d0e4.js",
+      "static/chunks/app/page-dd0226be82fea936.js"
+    ],
+    "/presidentes/page": [
+      "static/chunks/webpack-2eb758dea75faf50.js",
+      "static/chunks/4bd1b696-c023c6e3521b1417.js",
+      "static/chunks/255-98a0bdaa30757bda.js",
+      "static/chunks/main-app-35d1ff47e13f9ce4.js",
+      "static/chunks/619-ba102abea3e3d0e4.js",
+      "static/chunks/app/presidentes/page-dd0226be82fea936.js"
+    ]
+  }
+}

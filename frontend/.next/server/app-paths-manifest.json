@@ -1,0 +1,11 @@
+{
+  "/_not-found/page": "app/_not-found/page.js",
+  "/candidato/[id]/page": "app/candidato/[id]/page.js",
+  "/deputado/[id]/page": "app/deputado/[id]/page.js",
+  "/deputados/page": "app/deputados/page.js",
+  "/estado/[sigla]/page": "app/estado/[sigla]/page.js",
+  "/comparacao/page": "app/comparacao/page.js",
+  "/governadores/page": "app/governadores/page.js",
+  "/page": "app/page.js",
+  "/presidentes/page": "app/presidentes/page.js"
+}

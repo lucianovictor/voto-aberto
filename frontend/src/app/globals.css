@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  .btn-primary {
+    @apply inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-700;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center gap-2 rounded-lg border px-4 py-2 text-sm font-medium transition-colors;
+  }
+}
+
+:root {
+  --bg: #0d1117;
+  --card: #161b22;
+  --border: #30363d;
+  --text: #e6edf3;
+  --text-secondary: #c9d1d9;
+  --muted: #8b949e;
+  --hover: #30363d;
+  --focus: #0d4194;
+  --link: #58a6ff;
+}
+
+[data-theme="light"] {
+  --bg: #ffffff;
+  --card: #f6f8fa;
+  --border: #d0d7de;
+  --text: #1f2328;
+  --text-secondary: #24292f;
+  --muted: #656d76;
+  --hover: #e1e4e8;
+  --focus: #0969da;
+  --link: #0969da;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+@layer components {
+  .card-custom {
+    @apply rounded-lg border transition-colors duration-200;
+    background-color: var(--card);
+    border-color: var(--border);
+  }
+
+  .badge {
+    @apply inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium;
+  }
+
+  .candidato-card {
+    @apply card-custom p-4 transition-all duration-200 hover:-translate-y-1 hover:shadow-lg;
+  }
+
+  .candidato-card.eleito {
+    @apply border-green-600;
+  }
+
+  .partido-badge {
+    @apply badge bg-blue-600 text-white;
+  }
+}
+
+/* Chart.js overrides for light mode */
+[data-theme="light"] .chart-text {
+  color: #1f2328 !important;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
+}

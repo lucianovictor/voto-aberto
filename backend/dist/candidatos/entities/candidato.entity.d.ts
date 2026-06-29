@@ -1,0 +1,38 @@
+import { Cargo } from './cargo.entity';
+import { Partido } from './partido.entity';
+import { Projeto } from './projeto.entity';
+import { Falta } from './falta.entity';
+import { Promessa } from './promessa.entity';
+import { Despesa } from './despesa.entity';
+import { Ferias } from './ferias.entity';
+export declare class Candidato {
+    id: number;
+    nome: string;
+    nomeCompleto: string;
+    cargoId: number;
+    cargo: Cargo;
+    partidoId: number;
+    partido: Partido;
+    estado: string;
+    municipio: string;
+    fotoUrl: string;
+    salarioBruto: number;
+    salarioLiquido: number;
+    biografia: string;
+    dataNascimento: string;
+    email: string;
+    site: string;
+    votosRecebidos: number;
+    eleito: boolean;
+    turno: number;
+    verbaUtilizada: number;
+    diasTrabalhados: number;
+    diasPrevistos: number;
+    legislatura: string;
+    dataCriacao: Date;
+    projetos: Projeto[];
+    faltas: Falta[];
+    promessas: Promessa[];
+    despesas: Despesa[];
+    ferias: Ferias[];
+}
